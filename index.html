@@ -617,34 +617,63 @@
 
     .memory-modal[hidden] { display: none; }
 
-    .memory-close {
+    .second-letter-envelope {
+      position: relative;
+      width: min(330px, 82vw);
+      height: 220px;
+      perspective: 900px;
+      overflow: visible;
+    }
+
+    .second-letter-envelope::before,
+    .second-letter-envelope::after {
       position: absolute;
-      top: 20px;
-      right: 22px;
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, .28);
-      border-radius: 50%;
-      color: #fff;
-      background: transparent;
-      cursor: pointer;
-      font-size: 21px;
+      inset: 0;
+      content: "";
+      pointer-events: none;
     }
 
-    .polaroid {
-      width: min(340px, 86vw);
-      margin: 0;
-      padding: 12px 12px 24px;
-      transform: rotate(-3deg);
-      background: #fffdf8;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, .35);
-      animation: paper-in .45s ease both;
+    .second-letter-envelope::before {
+      z-index: 3;
+      background: linear-gradient(145deg, #fff8f6 49.5%, #d9b8b9 50%, #f2dfdf 50.5%);
+      clip-path: polygon(0 0, 100% 0, 50% 68%);
+      transform-origin: top;
+      transition: transform .8s cubic-bezier(.3, .7, .25, 1);
     }
 
-    .polaroid img { display: block; width: 100%; aspect-ratio: 1 / .92; object-fit: cover; }
-    .polaroid figcaption { padding-top: 10px; color: #4a3f35; font: 20px "Caveat", cursive; text-align: center; }
+    .second-letter-envelope::after {
+      z-index: 4;
+      background: linear-gradient(180deg, transparent 46%, #ead1d2 47%, #f7ecea 48%, #f2dedc 100%);
+      clip-path: polygon(0 100%, 100% 100%, 50% 22%);
+    }
+
+    .second-letter-envelope.opening::before { transform: rotateX(180deg); }
+
+    .second-letter-paper {
+      position: absolute;
+      z-index: 2;
+      right: 18px;
+      bottom: 10px;
+      left: 18px;
+      width: auto;
+      min-height: 210px;
+      padding: 24px 20px;
+      border: 1px solid rgba(210, 176, 178, .5);
+      background: #fffafb;
+      box-shadow: 0 8px 24px rgba(72, 43, 48, .18);
+      opacity: 0;
+      transform: translateY(25px) scale(.94);
+    }
+
+    .second-letter-envelope.opening .second-letter-paper {
+      animation: second-letter-rise 1.15s .55s cubic-bezier(.2, .75, .25, 1) forwards;
+    }
+
+    @keyframes second-letter-rise {
+      0% { opacity: 0; transform: translateY(25px) scale(.94); }
+      35% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(-150px) scale(1); }
+    }
 
     @keyframes bloom-in {
       from { opacity: 0; filter: blur(8px); }
@@ -661,43 +690,167 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Opening envelope match */
+    .heart-field { display: none; }
+
+    .welcome-screen {
+      background:
+        radial-gradient(circle at 50% 72%, rgba(255,255,255,.75), transparent 30%),
+        #fbefef;
+    }
+
+    .welcome-content {
+      width: min(76vw, 520px);
+      height: min(66vw, 430px);
+      max-height: 430px;
+      overflow: visible;
+      border: 1px solid rgba(183, 166, 159, .58);
+      background: #fff;
+      box-shadow: 0 18px 44px rgba(123, 87, 92, .12);
+    }
+
+    .welcome-content::before {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 52%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(145deg, #fdfdfc 49.4%, #eee7e3 49.8%, #fafafa 50.2%);
+    }
+
+    .welcome-content::after {
+      position: absolute;
+      z-index: 1;
+      right: -1px;
+      bottom: -1px;
+      left: -1px;
+      height: 56%;
+      clip-path: polygon(0 100%, 100% 100%, 50% 8%);
+      background: linear-gradient(180deg, #fbfbfa 0 42%, #f1eae7 43%, #fdfdfc 100%);
+      content: "";
+    }
+
+    .welcome-sparkle {
+      position: absolute;
+      z-index: 6;
+      top: 56%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      overflow: visible;
+      clip-path: none;
+      border: 10px solid #d76b5a;
+      border-radius: 50%;
+      color: #fff3b8;
+      background: #b84e3e;
+      box-shadow: 0 5px 14px rgba(126, 67, 58, .16);
+      font-size: 28px;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      content: "✦";
+    }
+
+    .welcome-sparkle::after {
+      content: "✦";
+    }
+
+    .welcome-title { display: none; }
+
+    .welcome-recipient {
+      position: absolute;
+      z-index: 5;
+      bottom: 16%;
+      left: 14%;
+      width: 72%;
+      height: 31%;
+      min-height: 92px;
+      overflow: visible;
+      clip-path: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      border: 1px solid rgba(195, 185, 178, .7);
+      background: #fff;
+      text-align: center;
+      white-space: normal;
+      box-shadow: 0 3px 12px rgba(111, 84, 78, .04);
+    }
+
+    .welcome-recipient span {
+      margin-bottom: 3px;
+      color: #8f6470;
+      font-family: "Caveat", cursive;
+      font-size: clamp(17px, 4vw, 24px);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .welcome-recipient strong {
+      color: #2c1820;
+      font-family: "Caveat", cursive;
+      font-size: clamp(28px, 7vw, 48px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .welcome-hint {
+      position: absolute;
+      z-index: 9;
+      top: calc(50% + min(33vw, 218px));
+      left: 50%;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      margin: 0;
+      color: #c18aa0;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .open-letter {
+      z-index: 8;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+
     @media (max-width: 600px) {
-      .flower { width: 64vw; }
-      .flower-a { top: 36%; left: 39%; }
-      .flower-b { top: 41%; left: 60%; width: 61vw; }
-      .flower-c { top: 49%; left: 37%; width: 60vw; }
-      .flower-d { top: 55%; left: 63%; width: 61vw; }
-      .flower-e { top: 63%; left: 44%; width: 61vw; }
-      .flower-f { top: 39%; left: 63%; width: 59vw; }
-      .flower-g { top: 60%; left: 36%; width: 58vw; }
-      .flower-h { top: 67%; left: 59%; width: 59vw; }
-      .welcome-screen { padding: 18px 12px 40px; }
       .welcome-content {
-        width: min(82vw, 290px);
-        height: 260px;
+        width: 78vw;
+        height: 78vw;
+        max-height: 390px;
       }
+
+      .welcome-sparkle {
+        top: 54%;
+        width: 64px;
+        height: 64px;
+        border-width: 9px;
+        font-size: 24px;
+      }
+
       .welcome-recipient {
-        bottom: 16px;
-        left: 7%;
-        right: 7%;
-        height: 82px;
+        bottom: 17%;
+        left: 12%;
+        width: 76%;
+        height: 31%;
+        min-height: 82px;
       }
-      .welcome-recipient strong { font-size: 32px; }
+
       .welcome-hint {
-        top: calc(100% + 16px);
-        letter-spacing: 1.4px;
+        top: calc(50% + 46vw);
+        font-size: 9px;
       }
-      .letter-stage { padding: 18px 10px 52px; }
-      .letter-sheet {
-        width: min(100%, 390px);
-        min-height: calc(100svh - 68px);
-        padding: 52px 22px 34px;
-      }
-      .letter-heading { font-size: clamp(39px, 11vw, 48px); }
-      .letter-divider { margin-bottom: 52px; }
-      .letter-greeting { font-size: 47px; }
-      .letter-copy { font-size: 22px; }
-      .music-fab { right: 16px; bottom: 16px; }
     }
 
     @media (min-width: 601px) and (max-width: 900px) {
@@ -787,37 +940,9 @@
       animation: paper-rise .7s ease both;
     }
 
-    .letter-stage { position: relative; z-index: 1; }
-
-    .letter-sheet > .letter-ornament { animation: content-in .65s .12s both; }
-    .letter-sheet > .letter-heading { animation: content-in .65s .22s both; }
-    .letter-sheet > .letter-divider { animation: content-in .65s .32s both; }
-    .letter-sheet > .letter-date { animation: content-in .65s .42s both; }
-    .letter-sheet > .letter-greeting { animation: content-in .65s .52s both; }
-    .letter-sheet > .letter-copy { animation: content-in .65s .62s both; }
-    .letter-sheet > .letter-signoff { animation: content-in .65s .72s both; }
-    .letter-sheet > .letter-actions { animation: content-in .65s .82s both; }
-
-    .letter-copy .typing-character {
-      opacity: 0;
-      animation: typing-character .01s linear var(--typing-delay) forwards;
-    }
-
-    @keyframes typing-character { to { opacity: 1; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .letter-copy .typing-character { opacity: 1; animation: none; }
-    }
-
-    .music-fab { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility .4s ease; }
-    #site.letter-open + .music-fab { opacity: 1; visibility: visible; pointer-events: auto; }
-
-    .welcome-content::before,
-    .welcome-content::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      pointer-events: none;
+    .welcome-content {
+      perspective: 900px;
+      transform-style: preserve-3d;
     }
 
     .welcome-content::before {
@@ -825,252 +950,36 @@
       background: linear-gradient(145deg, transparent 49.5%, rgba(216, 199, 193, .68) 50%, transparent 50.7%), linear-gradient(215deg, transparent 49.5%, rgba(216, 199, 193, .68) 50%, transparent 50.7%);
     }
 
-    .welcome-content::after {
-      z-index: 2;
-      background: linear-gradient(180deg, transparent 48%, rgba(239, 229, 224, .97) 49%, transparent 49.5%);
-      clip-path: polygon(0 43%, 50% 76%, 100% 43%, 100% 100%, 0 100%);
+    .welcome-content::before {
+      height: 51%;
+      transform-origin: top center;
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, #efe5e0 49.5%, rgba(216, 199, 193, .68) 50%, #f8f2ed 50.7%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform .75s cubic-bezier(.3, .7, .25, 1), opacity .35s ease;
     }
 
-    .welcome-sparkle {
-      position: absolute;
-      z-index: 3;
-      top: 90px;
-      left: 50%;
-      display: grid;
-      width: 58px;
-      height: 58px;
-      place-items: center;
-      overflow: visible;
-      clip-path: none;
-      transform: translateX(-50%);
-      border: 4px double #a6422e;
-      border-radius: 50%;
-      color: #f3c3a7;
-      background: radial-gradient(circle, #c55b3d 0 56%, #aa402d 58% 100%);
-      box-shadow: 0 2px 6px rgba(92, 48, 36, .2);
-      font-size: 22px;
+    .welcome-screen.envelope-opening .welcome-content::before {
+      z-index: 0;
+      transform: rotateX(180deg);
     }
 
-    .welcome-title { display: none; }
-
-    .welcome-recipient {
-      position: absolute;
-      z-index: 3;
-      right: 9%;
-      bottom: 14px;
-      left: 9%;
-      display: flex;
-      width: auto;
-      height: 88px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-      clip-path: none;
-      white-space: normal;
-      border: 1px solid rgba(160, 135, 125, .24);
-      color: #805968;
-      background: #fffdfb;
-      box-shadow: 0 3px 8px rgba(65, 45, 48, .06);
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    .welcome-screen.envelope-opening .welcome-content {
+      animation: envelope-rise .95s .55s cubic-bezier(.2, .75, .25, 1) forwards;
     }
 
-    .welcome-recipient strong {
-      display: block;
-      margin-top: 1px;
-      color: #3c2b32;
-      font-family: "Caveat", cursive;
-      font-size: 36px;
-      font-weight: 400;
-      letter-spacing: 0;
-      line-height: 1;
-      text-transform: none;
+    @keyframes envelope-rise {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(15px) scale(.92); opacity: 0; }
     }
 
-    .open-letter {
-      position: absolute;
-      z-index: 4;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      color: transparent;
-      background: transparent;
-      cursor: pointer;
-      font-size: 0;
+    @keyframes letter-paper-rise {
+      from { opacity: 0; transform: translateY(28px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .open-letter:focus-visible { outline: 2px solid #aa645d; outline-offset: -6px; }
-
-    .welcome-hint {
-      position: absolute;
-      top: calc(100% + 40px);
-      left: 0;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-      clip-path: none;
-      color: #c79a9e;
-      font-size: 10px;
-      letter-spacing: 2.2px;
-      text-align: center;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .site-shell.opening .welcome-content { transform: scale(1.08) translateY(-18px); opacity: 0; }
-    .site-shell.opening .welcome-screen { visibility: hidden; opacity: 0; pointer-events: none; }
-
-    .letter-stage { display: block; }
-    .letter-stage[hidden] { display: none; }
-    .letter-actions { display: flex; }
-
-    .letter-actions .letter-action {
-      min-width: 178px;
-      padding: 14px 18px;
-      border: 1px solid rgba(65, 48, 51, .42);
-      border-radius: 999px;
-      color: #59434a;
-      background: rgba(255, 250, 251, .6);
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .letter-actions .letter-action:first-child {
-      border-color: #30272a;
-      color: #fff8f8;
-      background: #30272a;
-    }
-
-    .heart-field {
-      position: fixed;
-      z-index: 2;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .6s ease;
-    }
-
-    .site-shell.letter-open .heart-field { opacity: 1; }
-    #letter-stage[hidden] { display: none !important; }
-
-    .heart-field span {
-      position: absolute;
-      color: rgba(201, 129, 145, .55);
-      font-size: 18px;
-      animation: heart-drift 7s ease-in-out infinite alternate;
-    }
-
-    .heart-field span:nth-child(1) { top: 18%; left: 12%; font-size: 12px; }
-    .heart-field span:nth-child(2) { top: 56%; left: 83%; animation-delay: -2s; }
-    .heart-field span:nth-child(3) { top: 70%; left: 19%; font-size: 24px; animation-delay: -4s; }
-    .heart-field span:nth-child(4) { top: 84%; left: 72%; font-size: 13px; animation-delay: -1s; }
-
-    @keyframes heart-drift {
-      from { transform: translateY(8px) rotate(-8deg); }
-      to { transform: translateY(-12px) rotate(8deg); }
-    }
-
-    .letter-stage, .letter-stage[hidden] {
-      display: block;
-      min-height: 100svh;
-      padding: 46px 8px 64px;
-    }
-
-    .letter-sheet {
-      position: relative;
-      width: min(100%, 520px);
-      min-height: calc(100svh - 92px);
-      margin: 0 auto;
-      overflow: visible;
-      padding: 64px clamp(23px, 7vw, 40px) 58px;
-      border: 1px solid rgba(226, 190, 195, .38);
-      background-color: #fffafb;
-      background-image: radial-gradient(70% 50% at 20% 10%, rgba(212, 165, 165, .06), transparent 60%);
-      box-shadow: 0 8px 25px rgba(106, 63, 76, .12), 0 1px 5px rgba(106, 63, 76, .06);
-      animation: paper-rise .7s ease both;
-    }
-
-    .letter-sheet::before { content: none; }
-
-    .letter-tape {
-      top: -9px;
-      width: 74px;
-      height: 25px;
-      background: rgba(224, 185, 190, .7);
-    }
-
-    .letter-ornament {
-      gap: 12px;
-      margin-bottom: 27px;
-      color: #c3a56a;
-    }
-
-    .letter-ornament::before, .letter-ornament::after { width: 46px; }
-    .letter-ornament span { font-size: 11px; }
-
-    .letter-heading {
-      color: #2e2026;
-      font-size: clamp(39px, 10vw, 48px);
-      line-height: 1;
-    }
-
-    .letter-divider {
-      height: 16px;
-      margin: 13px auto 45px;
-      border-bottom-color: #bca069;
-    }
-
-    .letter-divider::after { border-bottom-color: rgba(188, 160, 105, .6); }
-    .letter-divider span { width: 6px; height: 6px; background: #bca069; }
-
-    .letter-date {
-      margin: 0 0 24px;
-      color: #563e48;
-      font-family: "Caveat", cursive;
-      font-size: 18px;
-    }
-
-    .letter-greeting {
-      margin: 0 0 25px;
-      color: #30252b;
-      font-family: "Allura", cursive;
-      font-size: clamp(43px, 11vw, 54px);
-      line-height: 1;
-    }
-
-    .letter-copy {
-      max-width: 410px;
-      color: #382a31;
-      font-family: "Caveat", cursive;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .letter-copy p { margin: 0; }
-
-    .letter-signoff {
-      margin: 26px 0 0;
-      color: #382a31;
-      font-family: "Caveat", cursive;
-      font-size: 16px;
-      text-align: left;
-    }
-
-    .music-fab {
-      right: 12px;
-      bottom: 12px;
-      width: 34px;
-      height: 34px;
-      color: #634b53;
-      background: rgba(255, 255, 255, .84);
-      box-shadow: 0 2px 9px rgba(100, 65, 77, .12);
-      font-size: 16px;
+    .letter-sheet.revealed {
+      animation: letter-paper-rise .8s cubic-bezier(.2, .75, .25, 1) both;
     }
 
     @media (max-width: 600px) {
@@ -1149,12 +1058,12 @@
         <div class="letter-ornament" aria-hidden="true"><span>◆</span></div>
         <h1 class="letter-heading">apology letter</h1>
         <div class="letter-divider" aria-hidden="true"><span></span></div>
-        <p class="letter-date">4 may 2026</p>
-        <h2 class="letter-greeting">Dearest Medina</h2>
+        <p class="letter-date">/p>
+        <h2 class="letter-greeting">Untuk Medina,</h2>
         <div class="letter-copy">
-          <p>im so sorry babyy :( aku bener bener minta maaf sayangku, aku nga sengaja.. maafin aku sayangku cintaku.. please jangan diemin aku lagi dong babyy :( aku gabisa kalo di diemin kamu terus. aku sangat sedih kalo di diemin kamu :( jangan diemin aku lagi yaa sayang..</p>
+          <p>sorry for being a bad lover to you, sorry if i don't treat you the way you, wanted to be treated, sorry for not being enough for you, sorry i'm not good at fixing problems. but i hope you know that i'm always trying my best to be better for you, seng</p>
         </div>
-        <p class="letter-signoff">penuh cinta Thomas&lt;3</p>
+        <p class="letter-signoff">Sulthon&lt;3</p>
         <div class="letter-actions">
           <button class="letter-action" id="open-memory" type="button">Open Secret Memory</button>
           <button class="letter-action" id="save-letter" type="button">Save This Letter</button>
@@ -1167,10 +1076,12 @@
 
   <div class="memory-modal" id="memory-modal" role="dialog" aria-modal="true" aria-label="Secret memory" hidden>
     <button class="memory-close" id="close-memory" type="button" aria-label="Close memory">×</button>
-    <figure class="polaroid">
-      <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80" alt="A quiet room, us always">
-      <figcaption>Us. Always. ♡</figcaption>
-    </figure>
+    <div class="second-letter-envelope" id="second-letter-envelope">
+      <article class="second-letter-paper">
+        <h3>Surat Kedua</h3>
+        <p id="second-letter-copy">Medina, terima kasih sudah tetap ada dan memberi aku kesempatan. Aku janji akan belajar jadi lebih baik untuk kita. ♡</p>
+      </article>
+    </div>
   </div>
 
   <script>
@@ -1187,18 +1098,48 @@
     let musicOn = false;
     const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 349.23];
     const letterMessage = document.querySelector(".letter-copy p");
-    const messageCharacters = Array.from(letterMessage.textContent);
-    const typedMessage = document.createDocumentFragment();
+    const originalMessage = letterMessage.textContent;
 
-    messageCharacters.forEach((character, index) => {
-      const characterElement = document.createElement("span");
-      characterElement.className = "typing-character";
-      characterElement.style.setProperty("--typing-delay", `${index * .02}s`);
-      characterElement.textContent = character;
-      typedMessage.append(characterElement);
-    });
+    function startTypingLetter() {
+      const messageCharacters = Array.from(originalMessage);
+      const typedMessage = document.createDocumentFragment();
 
-    letterMessage.replaceChildren(typedMessage);
+      letterMessage.replaceChildren();
+      messageCharacters.forEach((character, index) => {
+        const characterElement = document.createElement("span");
+        characterElement.className = "typing-character";
+        characterElement.style.setProperty("--typing-delay", `${index * .018}s`);
+        characterElement.textContent = character;
+        typedMessage.append(characterElement);
+      });
+
+      letterMessage.replaceChildren(typedMessage);
+    }
+
+    function revealLetter() {
+      letterStage.hidden = false;
+      document.querySelector("#letter-sheet").classList.add("revealed");
+      site.classList.remove("opening");
+      site.classList.add("letter-open");
+      window.setTimeout(startTypingLetter, 950);
+    }
+
+    function startSecondLetterTyping() {
+      const copy = document.querySelector("#second-letter-copy");
+      const text = copy.textContent;
+      const fragment = document.createDocumentFragment();
+      copy.replaceChildren();
+
+      Array.from(text).forEach((character, index) => {
+        const span = document.createElement("span");
+        span.className = "typing-character";
+        span.style.setProperty("--typing-delay", `${1.25 + index * .018}s`);
+        span.textContent = character;
+        fragment.append(span);
+      });
+
+      copy.replaceChildren(fragment);
+    }
 
     function createFlowerShower() {
       const flowerSources = [
@@ -1244,9 +1185,7 @@
             site.classList.remove("flowers-bloom", "flowers-falling");
             site.classList.add("flowers-gone");
             window.setTimeout(() => {
-              letterStage.hidden = false;
-              site.classList.remove("opening");
-              site.classList.add("letter-open");
+              revealLetter();
             }, 850);
           }
         });
@@ -1272,11 +1211,17 @@
 
     document.querySelector("#open-memory").addEventListener("click", () => {
       memoryModal.hidden = false;
-      document.querySelector("#close-memory").focus();
+      const envelope = document.querySelector("#second-letter-envelope");
+      envelope.classList.remove("opening");
+      void envelope.offsetWidth;
+      envelope.classList.add("opening");
+      window.setTimeout(startSecondLetterTyping, 650);
+      window.setTimeout(() => document.querySelector("#close-memory").focus(), 180);
     });
 
     function closeMemory() {
       memoryModal.hidden = true;
+      document.querySelector("#second-letter-envelope").classList.remove("opening");
       document.querySelector("#open-memory").focus();
     }
 
