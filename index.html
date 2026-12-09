@@ -1099,6 +1099,7 @@
 </head>
 <body>
   <div class="site-shell" id="site">
+    <div class="flower-field" id="flower-field" aria-hidden="true"></div>
     <section class="welcome-screen" id="welcome-screen" aria-label="Sampul surat">
       <div class="welcome-content">
         <span class="welcome-sparkle" aria-hidden="true">✦</span>
@@ -1164,6 +1165,7 @@
     const site = document.querySelector("#site");
     const welcomeScreen = document.querySelector("#welcome-screen");
     const openButton = document.querySelector("#open-letter");
+    const flowerField = document.querySelector("#flower-field");
     const letterStage = document.querySelector("#letter-stage");
     const memoryModal = document.querySelector("#memory-modal");
     const musicButton = document.querySelector("#music-toggle");
@@ -1198,6 +1200,59 @@
       window.setTimeout(startTypingLetter, 950);
     }
 
+    function createFlowerShower() {
+      const flowerSources = [
+        "https://letter.for-you-always.my.id/assets/flower1.png",
+        "https://letter.for-you-always.my.id/assets/flower2.png"
+      ];
+      const particles = document.createDocumentFragment();
+      const isPhone = window.innerWidth <= 600;
+      const flowerCount = isPhone ? 48 : 24;
+      const columns = 6;
+      const rows = Math.ceil(flowerCount / columns);
+
+      for (let index = 0; index < flowerCount; index += 1) {
+        const particle = document.createElement("span");
+        const flower = document.createElement("img");
+        particle.className = "flower-particle";
+        const flowerSize = Math.min(window.innerWidth * (isPhone ? .58 + Math.random() * .16 : .44 + Math.random() * .06), 720);
+        if (isPhone) {
+          const column = index % columns;
+          const row = Math.floor(index / columns);
+          const cellWidth = window.innerWidth / columns;
+          const cellHeight = window.innerHeight / rows;
+          const centerX = (column + .5) * cellWidth + (Math.random() - .5) * cellWidth * .7;
+          const centerY = (row + .5) * cellHeight + (Math.random() - .5) * cellHeight * .7;
+          particle.style.left = `${centerX - flowerSize / 2}px`;
+          particle.style.top = `${centerY - flowerSize * .42}px`;
+        } else {
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.top = `${Math.random() * 100}%`;
+        }
+        particle.style.setProperty("--flower-size", `${flowerSize}px`);
+        particle.style.setProperty("--spin-duration", `${4 + Math.random() * 3}s`);
+        particle.style.setProperty("--flower-delay", `${Math.random() * .55}s`);
+        particle.style.setProperty("--flower-angle", `${Math.random() * 360}deg`);
+        particle.style.setProperty("--spin-turn", `${Math.random() < .5 ? 360 : -360}deg`);
+        flower.src = flowerSources[index % flowerSources.length];
+        flower.alt = "";
+        flower.draggable = false;
+        particle.addEventListener("animationend", event => {
+          if (event.animationName !== "flower-fall-away") return;
+          particle.remove();
+          if (flowerField.childElementCount === 0) {
+            site.classList.remove("flowers-bloom", "flowers-falling");
+            site.classList.add("flowers-gone");
+            window.setTimeout(revealLetter, 850);
+          }
+        });
+        particle.append(flower);
+        particles.append(particle);
+      }
+
+      flowerField.replaceChildren(particles);
+    }
+
     openButton.addEventListener("click", () => {
       if (site.classList.contains("opening")) return;
       openButton.disabled = true;
@@ -1206,7 +1261,9 @@
 
       window.setTimeout(() => {
         welcomeScreen.hidden = true;
-        revealLetter();
+        createFlowerShower();
+        site.classList.add("flowers-bloom");
+        window.setTimeout(() => site.classList.add("flowers-falling"), 1700);
       }, 1750);
     });
 
